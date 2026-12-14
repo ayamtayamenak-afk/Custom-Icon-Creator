@@ -1,33 +1,46 @@
 
 #include <Geode/Geode.hpp>
-#include <Geode/modify/MenuLayer.hpp>
+#include <Geode/modify/GarageLayer.hpp>
 
 using namespace geode::prelude;
 
-class $modify(CustomIconMenu, MenuLayer) {
+class $modify(CustomIconGarage, GarageLayer) {
     bool init() {
-        if (!MenuLayer::init()) {
+        if (!GarageLayer::init())
             return false;
-        }
 
-        auto button = CCMenuItemSpriteExtra::create(
-            ButtonSprite::create("ICON", "goldFont.fnt", "GJ_button_01.png", 0.8f),
-            this,
-            menu_selector(CustomIconMenu::onIconCreator)
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+
+        auto sprite = ButtonSprite::create(
+            "CUSTOM ICON",
+            "goldFont.fnt",
+            "GJ_button_01.png",
+            0.7f
         );
 
-        button->setScale(0.8f);
-        button->setPosition({30.f, 30.f});
+        auto button = CCMenuItemSpriteExtra::create(
+            sprite,
+            this,
+            menu_selector(CustomIconGarage::openCreator)
+        );
 
-        this->getChildByID("bottom-menu")->addChild(button);
+        auto menu = CCMenu::create();
+        menu->addChild(button);
+
+        menu->setPosition(
+            winSize.width - 85.f,
+            winSize.height * 0.30f
+        );
+
+        this->addChild(menu, 100);
 
         return true;
     }
 
-    void onIconCreator(CCObject*) {
+    void openCreator(CCObject*) {
         FLAlertLayer::create(
             "Custom Icon Creator",
-            "Welcome to Custom Icon Creator!",
+            "Custom Icon Creator is ready!",
             "OK"
         )->show();
     }
