@@ -1,0 +1,13 @@
+
+{
+    "geode": "v6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "ayamtayamenak.custom-icon-creator",
+    "name": "Custom Icon Creator",
+    "version": "v1.0.0",
+    "developer": "Ayamtayamenak",
+    "description": "Create and customize your own Geometry Dash icons."
+}
